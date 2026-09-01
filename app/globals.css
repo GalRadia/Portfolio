@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0c;
+  --surface: #131316;
+  --surface-hover: #18181c;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --accent: #f5a524;
+  --accent-foreground: #1a1206;
+  --accent-cap2cook: #f5a524;
+  --accent-cap2cook-soft: rgba(245, 165, 36, 0.12);
+  --accent-receipto: #14b8a6;
+  --accent-receipto-soft: rgba(20, 184, 166, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-cap2cook: var(--accent-cap2cook);
+  --color-accent-cap2cook-soft: var(--accent-cap2cook-soft);
+  --color-accent-receipto: var(--accent-receipto);
+  --color-accent-receipto-soft: var(--accent-receipto-soft);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.glow-radial {
+  background: radial-gradient(
+    60% 50% at 50% 0%,
+    rgba(245, 165, 36, 0.16) 0%,
+    rgba(245, 165, 36, 0) 70%
+  );
 }
