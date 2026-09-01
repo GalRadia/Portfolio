@@ -6,39 +6,76 @@ import { TechBadge } from "@/components/TechBadge";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import type { Project } from "@/lib/projects";
 
+const taglineClasses = {
+  cap2cook: "text-accent-cap2cook",
+  receipto: "text-accent-receipto",
+  scheduler: "text-accent-scheduler",
+} as const;
+
+const bulletClasses = {
+  cap2cook: "bg-accent-cap2cook",
+  receipto: "bg-accent-receipto",
+  scheduler: "bg-accent-scheduler",
+} as const;
+
 export function ProjectCard({ project }: { project: Project }) {
+  const wide = project.wide === true;
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-hover">
-      <div className="relative aspect-video w-full overflow-hidden bg-background">
+    <article
+      className={clsx(
+        "group overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-hover",
+        wide ? "flex flex-col md:flex-row" : "flex h-full flex-col"
+      )}
+    >
+      <div
+        className={clsx(
+          "relative overflow-hidden bg-background",
+          wide
+            ? "aspect-[4/3] w-full shrink-0 p-4 sm:aspect-[16/9] md:aspect-auto md:w-[38%] md:self-stretch md:p-6"
+            : "aspect-video w-full"
+        )}
+      >
         <Image
           src={project.image.src}
           alt={project.image.alt}
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className={clsx(
+            "transition-transform duration-500 group-hover:scale-105",
+            wide ? "object-contain" : "object-cover"
+          )}
         />
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-2xl font-semibold text-foreground">
-          {project.title}
-        </h3>
-        <p
-          className={clsx(
-            "mt-1 text-sm font-medium",
-            project.accent === "receipto" ? "text-accent-receipto" : "text-accent-cap2cook"
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="font-display text-2xl font-semibold text-foreground">
+            {project.title}
+          </h3>
+          {project.note && (
+            <span className="font-mono text-[11px] text-muted">{project.note}</span>
           )}
-        >
+        </div>
+        <p className={clsx("mt-1 text-sm font-medium", taglineClasses[project.accent])}>
           {project.tagline}
         </p>
         <p className="mt-4 text-sm leading-relaxed text-muted">
           {project.description}
         </p>
 
-        <ul className="mt-4 space-y-1.5">
+        <ul className={clsx("mt-4 space-y-1.5", wide && "sm:columns-2 sm:gap-6")}>
           {project.features.map((feature) => (
-            <li key={feature} className="flex gap-2 text-sm text-muted">
-              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+            <li
+              key={feature}
+              className={clsx("flex gap-2 text-sm text-muted", wide && "break-inside-avoid")}
+            >
+              <span
+                className={clsx(
+                  "mt-1.5 h-1 w-1 shrink-0 rounded-full",
+                  bulletClasses[project.accent]
+                )}
+              />
               {feature}
             </li>
           ))}

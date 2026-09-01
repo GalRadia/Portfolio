@@ -13,7 +13,11 @@ export function ProjectsSection() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
           {projects.map((project, index) => (
-            <ScrollReveal key={project.slug} delay={index * 0.1}>
+            <ScrollReveal
+              key={project.slug}
+              delay={index * 0.1}
+              className={project.wide ? "md:col-span-2" : undefined}
+            >
               <ProjectCard project={project} />
             </ScrollReveal>
           ))}

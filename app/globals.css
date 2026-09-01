@@ -14,6 +14,8 @@
   --accent-cap2cook-soft: rgba(245, 165, 36, 0.12);
   --accent-receipto: #14b8a6;
   --accent-receipto-soft: rgba(20, 184, 166, 0.12);
+  --accent-scheduler: #a78bfa;
+  --accent-scheduler-soft: rgba(167, 139, 250, 0.12);
 }
 
 @theme inline {
@@ -30,6 +32,8 @@
   --color-accent-cap2cook-soft: var(--accent-cap2cook-soft);
   --color-accent-receipto: var(--accent-receipto);
   --color-accent-receipto-soft: var(--accent-receipto-soft);
+  --color-accent-scheduler: var(--accent-scheduler);
+  --color-accent-scheduler-soft: var(--accent-scheduler-soft);
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);

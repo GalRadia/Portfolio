@@ -11,9 +11,13 @@ export type Project = {
   description: string;
   features: string[];
   tech: string[];
-  accent: "cap2cook" | "receipto";
+  accent: "cap2cook" | "receipto" | "scheduler";
   links: ProjectLink[];
   comingSoon?: boolean;
+  /** Renders full-width, image beside the copy instead of above it. */
+  wide?: boolean;
+  /** Shown under the title, e.g. for co-authored work. */
+  note?: string;
   image: {
     src: string;
     alt: string;
@@ -118,5 +122,47 @@ export const projects: Project[] = [
       { src: "/images/receipto/screenshot-3.jpg", alt: "Receipto app screenshot 3" },
       { src: "/images/receipto/screenshot-4.jpg", alt: "Receipto app screenshot 4" },
     ],
+  },
+  {
+    slug: "artificial-scheduler",
+    title: "Artificial Scheduler",
+    tagline: "Machine learning that reprioritizes Linux processes in real time.",
+    description:
+      "A scheduling daemon that watches processes as they start and exit, predicts how long each one will run, and rewrites its nice value before it competes for CPU. eBPF programs attached to the kernel's sched_process_exec and sched_process_exit tracepoints capture events with minimal overhead, then each binary is fingerprinted — ELF section sizes, memory footprint, I/O counters — and fed to an XGBoost regressor for turnaround-time prediction and a K-means model for priority class. Every decision and outcome is logged to SQLite so the models can be retrained on real workloads. Across multi-workload testing it cut average turnaround time by over 5% against an unmodified baseline.",
+    features: [
+      "eBPF tracepoint monitoring via BCC — process exec/exit captured at low overhead",
+      "XGBoost regressor predicts turnaround time before a process competes for CPU",
+      "K-means clustering assigns a priority class mapped to nice ranges",
+      "ELF binary analysis — section sizes used as model features alongside memory & I/O",
+      "SQLite logging of every prediction and outcome for model retraining",
+      "Measured >5% average turnaround-time improvement over baseline",
+    ],
+    tech: [
+      "Python",
+      "C",
+      "eBPF / BCC",
+      "XGBoost",
+      "scikit-learn",
+      "K-means",
+      "pandas",
+      "NumPy",
+      "SQLite",
+      "psutil",
+      "Linux kernel",
+    ],
+    accent: "scheduler",
+    wide: true,
+    note: "Built with Ziv Shamli",
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/galradia/Artificial_Scheduler",
+        kind: "github",
+      },
+    ],
+    image: {
+      src: "/images/artificial-scheduler/pipeline.svg",
+      alt: "Diagram: eBPF observes processes, ML models predict turnaround time, processes are reprioritized by nice value",
+    },
   },
 ];
