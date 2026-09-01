@@ -34,14 +34,14 @@ export const projects: Project[] = [
     title: "Cap2Cook",
     tagline: "Paste a link. Get a cookable recipe.",
     description:
-      "Cap2Cook turns a recipe buried in an Instagram post, a Facebook post, or any recipe website into a clean, structured, cookable format — no more scrolling past a life story to find the ingredient list. A layered extraction pipeline tries structured page data first, falls back to a printer-friendly parse, and finally an LLM (Gemini or a self-hosted Ollama model) for the hard cases, keeping it both fast and cheap. One codebase ships as both the website and a native Android app via Capacitor. It's Hebrew-first and RTL by default, with a dedicated always-dark Cook Mode with built-in timers for actually using it at the stove.",
+      "Turns a recipe buried in an Instagram post, a Facebook post, or any recipe site into a clean, structured, cookable format. A layered pipeline reads structured page data first, falls back to a printer-friendly parse, then hands the hard cases to an LLM. One codebase ships as the website and a native Android app. Hebrew-first and RTL by default, with an always-dark Cook Mode for use at the stove.",
     features: [
-      "Multi-source scraping tailored per platform (Instagram / Facebook / general web)",
-      "JSON-LD → printer-page → LLM fallback pipeline for cost & accuracy",
-      "Swappable AI provider — Gemini or self-hosted Ollama",
-      "One codebase → web app + native Android via Capacitor",
-      "Hebrew-first, RTL-native \"Shuk\" design system",
-      "Always-dark Cook Mode with built-in timers",
+      "Scrapes Instagram, Facebook, and general recipe sites, tailored per platform",
+      "Falls back through JSON-LD, printer page, then LLM, balancing cost and accuracy",
+      "Swaps AI provider freely: Gemini or self-hosted Ollama",
+      "Ships web and native Android from one codebase via Capacitor",
+      "Runs Hebrew-first on an RTL-native design system",
+      "Includes an always-dark Cook Mode with built-in timers",
     ],
     tech: [
       "React 19",
@@ -76,14 +76,14 @@ export const projects: Project[] = [
     title: "Receipto",
     tagline: "Snap a receipt. See where your money goes.",
     description:
-      "Receipto turns a photo of a paper receipt into an editable, structured record — shop, date, every line item, discounts, total — using Gemini 2.5 Flash-Lite alongside Google Cloud Vision OCR, in about 4 seconds per receipt. Nothing saves automatically: every AI read lands in an editable review step first, because even a confident model gets a line item wrong sometimes. Past that, it's a real expense tracker — spending analytics by category, month, shop, and day of week, item-level search across every receipt you've scanned, and CSV export or full account deletion when you want your data out. Fully bilingual (Hebrew/English, RTL-correct) and tuned specifically for Israeli receipts and shop formats. Ships as a web app and, from the same codebase, a native Android app via Capacitor.",
+      "Turns a photo of a paper receipt into an editable record: shop, date, line items, discounts, total. Gemini 2.5 Flash-Lite and Cloud Vision OCR read it in about 4 seconds. Nothing saves automatically, every read lands in a review step first. Past that it tracks spending by category, month, shop, and day of week. Fully bilingual Hebrew and English, tuned for Israeli receipts.",
     features: [
-      "AI receipt scanning — Gemini 2.5 Flash-Lite + Cloud Vision OCR, ~4s per receipt",
-      "Mandatory editable review step before anything saves",
-      "Item-level search across every scanned receipt",
-      "Spending analytics dashboard — category, month, shop, day of week",
-      "Full Hebrew + English localization, RTL, tuned for Israeli receipts",
-      "Data ownership — CSV export and full account/data deletion",
+      "Reads receipts with Gemini 2.5 Flash-Lite plus Cloud Vision OCR in ~4s",
+      "Routes every AI read through an editable review step before saving",
+      "Searches down to the line item across every scanned receipt",
+      "Charts spending by category, month, shop, and day of week",
+      "Runs fully bilingual in Hebrew and English, RTL-correct",
+      "Hands data back on demand: CSV export and full account deletion",
     ],
     tech: [
       "React 19",
@@ -105,9 +105,9 @@ export const projects: Project[] = [
     accent: "receipto",
     comingSoon: true,
     links: [
-      { label: "GitHub — Web", href: "https://github.com/galradia/receipto-web", kind: "github" },
+      { label: "GitHub - Web", href: "https://github.com/galradia/receipto-web", kind: "github" },
       {
-        label: "GitHub — Analysis Service",
+        label: "GitHub - Analysis Service",
         href: "https://github.com/galradia/receipto-analysis-service",
         kind: "github",
       },
@@ -128,14 +128,14 @@ export const projects: Project[] = [
     title: "Artificial Scheduler",
     tagline: "Machine learning that reprioritizes Linux processes in real time.",
     description:
-      "A scheduling daemon that watches processes as they start and exit, predicts how long each one will run, and rewrites its nice value before it competes for CPU. eBPF programs attached to the kernel's sched_process_exec and sched_process_exit tracepoints capture events with minimal overhead, then each binary is fingerprinted — ELF section sizes, memory footprint, I/O counters — and fed to an XGBoost regressor for turnaround-time prediction and a K-means model for priority class. Every decision and outcome is logged to SQLite so the models can be retrained on real workloads. Across multi-workload testing it cut average turnaround time by over 5% against an unmodified baseline.",
+      "Watches processes as they start and exit, predicts how long each one runs, and rewrites its nice value before it competes for CPU. eBPF programs on the kernel tracepoints capture events at low overhead. Each binary gets fingerprinted by ELF section sizes, memory, and I/O, then XGBoost predicts turnaround time and K-means assigns a priority class. Every decision logs to SQLite for retraining. Cuts average turnaround time by over 5%.",
     features: [
-      "eBPF tracepoint monitoring via BCC — process exec/exit captured at low overhead",
-      "XGBoost regressor predicts turnaround time before a process competes for CPU",
-      "K-means clustering assigns a priority class mapped to nice ranges",
-      "ELF binary analysis — section sizes used as model features alongside memory & I/O",
-      "SQLite logging of every prediction and outcome for model retraining",
-      "Measured >5% average turnaround-time improvement over baseline",
+      "Monitors process exec and exit through eBPF tracepoints at low overhead",
+      "Predicts turnaround time with XGBoost before a process competes for CPU",
+      "Assigns a priority class with K-means, mapped to nice ranges",
+      "Fingerprints binaries by ELF section sizes, memory, and I/O",
+      "Logs every prediction and outcome to SQLite for retraining",
+      "Cuts average turnaround time by over 5% against baseline",
     ],
     tech: [
       "Python",

@@ -15,8 +15,7 @@ export function ContactSection() {
             align="center"
           />
           <p className="mx-auto mt-4 max-w-lg text-muted">
-            Have a project in mind, or just want to talk shop about AI-powered
-            products? My inbox is open.
+            Building something? My inbox is open.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -25,7 +24,7 @@ export function ContactSection() {
               className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.03]"
             >
               <Mail size={16} />
-              {contact.email}
+              Mail me
             </a>
             <a
               href={contact.github}

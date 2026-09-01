@@ -18,9 +18,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gal Radia — Full-Stack Developer",
+  title: "Gal Radia - Software Engineer",
   description:
-    "Portfolio of Gal Radia, a full-stack developer and software engineer building AI-native products, LLM and agent pipelines, and cross-platform apps — including Cap2Cook and Receipto.",
+    "Gal Radia builds backends, APIs, and AI-native products end to end. C#/.NET, Python, React. Cap2Cook, Receipto, Artificial Scheduler.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

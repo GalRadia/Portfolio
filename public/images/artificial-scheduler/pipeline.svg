@@ -66,5 +66,5 @@
   </g>
 
   <line x1="60" y1="716" x2="380" y2="716" stroke="#27272a" stroke-width="1"/>
-  <text x="60" y="740" font-family="ui-monospace, monospace" font-size="12" fill="#a78bfa">avg turnaround time −5% vs baseline</text>
+  <text x="60" y="740" font-family="ui-monospace, monospace" font-size="12" fill="#a78bfa">avg turnaround time -5% vs baseline</text>
 </svg>

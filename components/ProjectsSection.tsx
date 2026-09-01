@@ -8,7 +8,7 @@ export function ProjectsSection() {
     <section id="projects" className="border-t border-border/60 px-6 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
         <ScrollReveal>
-          <SectionHeading eyebrow="Projects" title="Things I've shipped" />
+          <SectionHeading eyebrow="Projects" title="What I build" />
         </ScrollReveal>
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
