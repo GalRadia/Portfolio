@@ -1,27 +1,28 @@
 export const hero = {
   name: "Gal Radia",
-  role: "Full-Stack Developer — Web, Mobile & AI",
+  role: "Full-Stack Developer & Software Engineer",
   pitch:
-    "I build products end to end — from a Postgres schema or a FastAPI endpoint up through a polished, animated UI.",
+    "I build AI-native products end to end — from a relational schema and a REST API up through a polished UI, with LLMs and agents doing the tedious part in between.",
 };
 
 export const aboutParagraphs: string[] = [
-  "I'm Gal Radia, a full-stack developer who likes building products end to end — from a Postgres schema or a FastAPI endpoint up through a polished, animated UI. My two most recent projects, Cap2Cook and Receipto, both start from the same idea: take something tedious (copying a recipe out of an Instagram caption, typing a receipt into a spreadsheet) and let AI do the tedious part while a human stays in control of the result.",
-  "I work comfortably across the stack: React 19 and TypeScript on the frontend, ASP.NET Core and FastAPI on the backend, Postgres and Firestore for data, and Google Gemini for the AI layer that turns unstructured input — a webpage, a photo — into structured, usable data. Both of my shipped apps are also native Android apps from the same codebase via Capacitor, so I've spent real time on the seams between \"website\" and \"app\" — camera access, native auth, hardware back buttons, offline-ish edge cases.",
-  "I build with Hebrew and RTL as first-class citizens, not an afterthought — Cap2Cook is Hebrew-first, and Receipto is fully bilingual and tuned specifically for Israeli receipts and shops.",
-  "I care about the details that make software feel considered rather than assembled: an editable review step before AI output gets saved, a cook-mode screen that stays legible with wet hands and low light, spending charts that actually answer \"where did my money go\" instead of just looking like a chart. Take a look at the projects below, or find more on GitHub.",
+  "I'm Gal Radia, a full-stack developer and software engineer. I build complete products — relational schemas and RESTful APIs in C#/.NET and Python on one end, polished React and TypeScript interfaces on the other — and I hold a B.Sc. in Software Engineering from Afeka College of Engineering, where I graduated with honors on the Dean's List with a final GPA of 90.",
+  "Most of what I build now is AI-native. I design LLM and agent-driven pipelines that turn unstructured input — a webpage, a social post, a photo of a receipt — into structured, queryable data: prompt and schema design, tool and function calling, OCR and vision models feeding the context, fallback chains when the model isn't the cheapest right answer, and validation layers so a confident wrong answer never silently becomes a saved record. Both Cap2Cook and Receipto run on that pattern with the Google Gemini API and Cloud Vision, and I work agent-first day to day with tools like Claude Code.",
+  "Across the stack that means C#, Python, and TypeScript as my main languages; ASP.NET Core, FastAPI, and Node.js/NestJS on the backend; PostgreSQL, MongoDB, and Firestore for data; and Docker, Firebase, Supabase, Cloud Run, and Vercel for shipping it. Both of my apps also run as native Android builds from the same codebase via Capacitor, so I've spent real time on the seams between \"website\" and \"app\" — camera access, native auth, hardware back buttons. I've also gone well below the application layer: an eBPF-based observability service in Python feeding an ML-driven Linux kernel scheduler written in C.",
+  "Alongside my degree I completed Afeka's three-year SmartUp Excellence program, working in agile cross-functional teams on real technical challenges set by SolarEdge, SimilarWeb, and Complyt. I bring collaboration and adaptability from combat military leadership, and a commitment to clean, high-performance code. I currently work as a freelance software developer — take a look at the projects below, or get in touch.",
 ];
 
 export const aboutFacts: { label: string; value: string }[] = [
-  { label: "Public repos", value: "19+" },
-  { label: "Shipped apps", value: "2 (web + Android)" },
-  { label: "AI stack", value: "Google Gemini, Cloud Vision" },
-  { label: "Localization", value: "Hebrew / English, RTL" },
+  { label: "Education", value: "B.Sc. Software Engineering, Afeka" },
+  { label: "Honors", value: "Dean's List — GPA 90" },
+  { label: "Currently", value: "Freelance Full-Stack Developer" },
+  { label: "Core stack", value: "C# / .NET, Python, TypeScript" },
+  { label: "AI & agents", value: "Gemini, Cloud Vision, Claude Code" },
 ];
 
 export const contact = {
-  email: "8gal86@gmail.com",
+  email: "gal.radia14@gmail.com",
   github: "https://github.com/galradia",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/gal-radia/",
   resumeUrl: "",
 };

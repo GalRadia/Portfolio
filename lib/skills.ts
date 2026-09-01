@@ -5,10 +5,25 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
+    label: "Languages",
+    skills: ["C#", "Python", "TypeScript", "C / C++", "Java", "MIPS Assembly"],
+  },
+  {
+    label: "Backend & APIs",
+    skills: [
+      "ASP.NET Core",
+      "FastAPI",
+      "Node.js / Express",
+      "NestJS",
+      "RESTful API design",
+      "Entity Framework Core",
+      "Clean Architecture",
+    ],
+  },
+  {
     label: "Frontend",
     skills: [
       "React",
-      "TypeScript",
       "Next.js",
       "Vite",
       "Tailwind CSS",
@@ -20,25 +35,52 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    label: "Data",
+    skills: [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Firestore",
+      "LINQ",
+      "DB design & performance tuning",
+    ],
+  },
+  {
+    label: "AI & Agents",
+    skills: [
+      "Google Gemini API",
+      "Google Cloud Vision API",
+      "LLM pipeline design",
+      "Prompt & schema design",
+      "Tool / function calling",
+      "OCR & vision models",
+      "Claude Code",
+      "Ollama (self-hosted LLMs)",
+    ],
+  },
+  {
+    label: "Cloud & Infra",
+    skills: [
+      "Firebase",
+      "Supabase",
+      "Docker / Docker Compose",
+      "Google Cloud Run",
+      "Vercel",
+    ],
+  },
+  {
     label: "Mobile",
     skills: ["Capacitor", "Android", "Native camera & auth integration"],
   },
   {
-    label: "Backend",
-    skills: ["ASP.NET Core", "FastAPI", "EF Core", "Clean Architecture"],
-  },
-  {
-    label: "Data & AI",
+    label: "Tools & Auth",
     skills: [
-      "PostgreSQL",
-      "Supabase",
-      "Firebase (Firestore / Auth / Storage)",
-      "Google Gemini",
-      "Google Cloud Vision OCR",
+      "JWT",
+      "OAuth 2.0",
+      "Git",
+      "Linux / eBPF",
+      "Wireshark",
+      "Turborepo / pnpm workspaces",
     ],
-  },
-  {
-    label: "Infra & Tooling",
-    skills: ["Docker", "Google Cloud Run", "Turborepo / pnpm workspaces"],
   },
 ];
