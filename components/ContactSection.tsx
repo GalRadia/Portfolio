@@ -1,64 +1,45 @@
-import { Mail, FileText } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { SectionHeading } from "@/components/SectionHeading";
+import { Control, KeyCap, SectionMarker } from "@/components/ui/primitives";
 import { contact } from "@/lib/content";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="border-t border-border/60 px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-5xl text-center">
-        <ScrollReveal>
-          <SectionHeading
-            eyebrow="Contact"
-            title="Let's build something"
-            align="center"
-          />
-          <p className="mx-auto mt-4 max-w-lg text-muted">
+    <section id="contact" className="relative z-10 px-5 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionMarker index="04" title="contact" meta={contact.email} />
+
+        <div className="mt-10 max-w-2xl">
+          <p className="text-2xl text-foreground sm:text-3xl">Let&apos;s build something</p>
+          <p className="mt-3 font-sans text-[15px] text-muted">
             Building something? My inbox is open.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`mailto:${contact.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.03]"
-            >
-              <Mail size={16} />
-              Mail me
-            </a>
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface"
-            >
-              <GithubIcon size={16} />
-              GitHub
-            </a>
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <Control href={`mailto:${contact.email}`} tone="accent" icon={<Mail size={14} />}>
+              mail me
+            </Control>
+            <Control href={contact.github} external icon={<GithubIcon size={14} />}>
+              github
+            </Control>
             {contact.linkedin && (
-              <a
-                href={contact.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface"
-              >
-                <LinkedinIcon size={16} />
-                LinkedIn
-              </a>
+              <Control href={contact.linkedin} external icon={<LinkedinIcon size={14} />}>
+                linkedin
+              </Control>
             )}
             {contact.resumeUrl && (
-              <a
-                href={contact.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface"
-              >
-                <FileText size={16} />
-                Resume
-              </a>
+              <Control href={contact.resumeUrl} external icon={<FileText size={14} />}>
+                resume
+              </Control>
             )}
           </div>
-        </ScrollReveal>
+
+          <p className="mt-6 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+            or press <KeyCap>⌘</KeyCap>
+            <KeyCap>K</KeyCap> and run
+            <span className="text-foreground">copy email</span>
+          </p>
+        </div>
       </div>
     </section>
   );

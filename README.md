@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# galradia.com
 
-## Getting Started
+Personal portfolio. A single keyboard-driven page where each project runs a live
+simulation of itself instead of showing a screenshot.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4
+(CSS-first, theme in `app/globals.css`) · framer-motion · lucide-react
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/            layout, page, globals.css, generated icons + OG image
+components/
+  shell/        status bar, command palette, shortcuts overlay, provider
+  hero/         the typeable mini-shell
+  demos/        the three project simulations + shared frame
+  ui/           section markers, panels, bracketed controls
+hooks/          scroll spy, dialog behaviour, reduced motion, mod key
+lib/            content, projects, skills, sections, demo data, scheduler sim
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All copy lives in `lib/content.ts`, `lib/projects.ts`, and `lib/skills.ts`.
+Nothing in `components/` hardcodes prose.
 
-## Learn More
+## Keyboard
 
-To learn more about Next.js, take a look at the following resources:
+| Key | Action |
+| --- | --- |
+| `⌘K` / `ctrl K` / `/` | command palette |
+| `g` then `h` `a` `p` `s` `c` | jump to a section |
+| `j` / `k` | next / previous section |
+| `?` | keybindings |
+| `esc` | close |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The hero shell takes `help`, `whoami`, `ls`, `ls projects`, `cat about.md`,
+`cat skills.json`, `open <project>`, `cd <section>`, `contact`, and `clear`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Demos
 
-## Deploy on Vercel
+`components/demos/` holds three simulations. They are deterministic, replay from
+canned data in `lib/demo-data.ts`, and **make no network calls** — there are no
+API keys anywhere in this repo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **cap2cook** — replays the layered parse (`json-ld` → printer view → LLM) and
+  materialises the structured recipe, including the per-path token cost.
+- **receipto** — sweeps OCR down a receipt and builds the typed record, ending on
+  the category split. Nothing "saves" until you confirm, mirroring the real app.
+- **artificial-scheduler** — a CFS simulation (`lib/scheduler-sim.ts`) running the
+  same workload twice: every process at nice 0, versus nice values derived from a
+  predicted burst time. Averages compare only jobs both lanes have retired, so the
+  delta is honest at every tick.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Everything respects `prefers-reduced-motion`: demos render their end state and
+the shell stops animating.

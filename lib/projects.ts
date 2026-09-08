@@ -11,11 +11,8 @@ export type Project = {
   description: string;
   features: string[];
   tech: string[];
-  accent: "cap2cook" | "receipto" | "scheduler";
   links: ProjectLink[];
   comingSoon?: boolean;
-  /** Renders full-width, image beside the copy instead of above it. */
-  wide?: boolean;
   /** Shown under the title, e.g. for co-authored work. */
   note?: string;
   image: {
@@ -61,10 +58,8 @@ export const projects: Project[] = [
       "PuppeteerSharp",
       "Turborepo",
     ],
-    accent: "cap2cook",
     links: [
-      { label: "Live Demo", href: "https://cap2cook.com", kind: "live" },
-      { label: "GitHub", href: "https://github.com/galradia/cap2cook", kind: "github" },
+      { label: "Try it yourself", href: "https://cap2cook.com", kind: "live" },
     ],
     image: {
       src: "/images/cap2cook/hero.png",
@@ -102,15 +97,8 @@ export const projects: Project[] = [
       "Cloud Vision OCR",
       "Cloud Run",
     ],
-    accent: "receipto",
-    comingSoon: true,
     links: [
-      { label: "GitHub - Web", href: "https://github.com/galradia/receipto-web", kind: "github" },
-      {
-        label: "GitHub - Analysis Service",
-        href: "https://github.com/galradia/receipto-analysis-service",
-        kind: "github",
-      },
+      { label: "Try it yourself", href: "https://receipto-app.com", kind: "live" },
     ],
     image: {
       src: "/images/receipto/feature-graphic.png",
@@ -150,8 +138,6 @@ export const projects: Project[] = [
       "psutil",
       "Linux kernel",
     ],
-    accent: "scheduler",
-    wide: true,
     note: "Built with Ziv Shamli",
     links: [
       {

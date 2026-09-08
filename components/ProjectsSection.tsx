@@ -1,25 +1,20 @@
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectCard } from "@/components/ProjectCard";
+import { SectionMarker } from "@/components/ui/primitives";
 import { projects } from "@/lib/projects";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="border-t border-border/60 px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-5xl">
-        <ScrollReveal>
-          <SectionHeading eyebrow="Projects" title="What I build" />
-        </ScrollReveal>
+    <section id="projects" className="relative z-10 px-5 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionMarker index="02" title="projects" meta={`${projects.length} repos`} />
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-10 space-y-8">
           {projects.map((project, index) => (
-            <ScrollReveal
+            <ProjectCard
               key={project.slug}
-              delay={index * 0.1}
-              className={project.wide ? "md:col-span-2" : undefined}
-            >
-              <ProjectCard project={project} />
-            </ScrollReveal>
+              project={project}
+              index={`02.${index + 1}`}
+            />
           ))}
         </div>
       </div>

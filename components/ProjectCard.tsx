@@ -1,114 +1,91 @@
 import Image from "next/image";
-import { clsx } from "clsx";
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/icons/BrandIcons";
-import { TechBadge } from "@/components/TechBadge";
 import { ProjectGallery } from "@/components/ProjectGallery";
+import { ProjectDemo } from "@/components/demos/ProjectDemo";
+import { hasDemo } from "@/lib/demos";
+import { Control, Panel, PanelBar } from "@/components/ui/primitives";
 import type { Project } from "@/lib/projects";
 
-const taglineClasses = {
-  cap2cook: "text-accent-cap2cook",
-  receipto: "text-accent-receipto",
-  scheduler: "text-accent-scheduler",
-} as const;
-
-const bulletClasses = {
-  cap2cook: "bg-accent-cap2cook",
-  receipto: "bg-accent-receipto",
-  scheduler: "bg-accent-scheduler",
-} as const;
-
-export function ProjectCard({ project }: { project: Project }) {
-  const wide = project.wide === true;
-
+export function ProjectCard({ project, index }: { project: Project; index: string }) {
   return (
-    <article
-      className={clsx(
-        "group overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-hover",
-        wide ? "flex flex-col md:flex-row" : "flex h-full flex-col"
-      )}
-    >
-      <div
-        className={clsx(
-          "relative overflow-hidden bg-background",
-          wide
-            ? "aspect-[4/3] w-full shrink-0 p-4 sm:aspect-[16/9] md:aspect-auto md:w-[38%] md:self-stretch md:p-6"
-            : "aspect-video w-full"
-        )}
-      >
-        <Image
-          src={project.image.src}
-          alt={project.image.alt}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className={clsx(
-            "transition-transform duration-500 group-hover:scale-105",
-            wide ? "object-contain" : "object-cover"
-          )}
-        />
-      </div>
-
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h3 className="font-display text-2xl font-semibold text-foreground">
-            {project.title}
-          </h3>
-          {project.note && (
-            <span className="font-mono text-[11px] text-muted">{project.note}</span>
-          )}
-        </div>
-        <p className={clsx("mt-1 text-sm font-medium", taglineClasses[project.accent])}>
-          {project.tagline}
-        </p>
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          {project.description}
-        </p>
-
-        <ul className={clsx("mt-4 space-y-1.5", wide && "sm:columns-2 sm:gap-6")}>
-          {project.features.map((feature) => (
-            <li
-              key={feature}
-              className={clsx("flex gap-2 text-sm text-muted", wide && "break-inside-avoid")}
-            >
-              <span
-                className={clsx(
-                  "mt-1.5 h-1 w-1 shrink-0 rounded-full",
-                  bulletClasses[project.accent]
-                )}
-              />
-              {feature}
-            </li>
-          ))}
-        </ul>
-
-        {project.gallery && <ProjectGallery images={project.gallery} />}
-
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.tech.map((tech) => (
-            <TechBadge key={tech} label={tech} variant={project.accent} />
-          ))}
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-hover"
-            >
-              {link.kind === "live" ? <ArrowUpRight size={14} /> : <GithubIcon size={14} />}
-              {link.label}
-            </a>
-          ))}
-          {project.comingSoon && (
-            <span className="inline-flex items-center rounded-full border border-border px-3.5 py-1.5 text-sm text-muted">
-              Live demo coming soon
+    <article id={project.slug} className="scroll-mt-20">
+      <Panel>
+        <PanelBar
+          index={index}
+          label={project.title}
+          statusTone={project.comingSoon ? "muted" : "accent"}
+          status={
+            <span className="flex items-center gap-3">
+              {project.note && <span className="hidden text-muted sm:inline">{project.note}</span>}
+              <span>{project.comingSoon ? "in progress" : "shipped"}</span>
             </span>
-          )}
+          }
+        />
+
+        <div className="p-4 sm:p-6">
+          <p className="text-lg text-accent sm:text-xl">{project.tagline}</p>
+          <p className="mt-3 max-w-3xl font-sans text-sm leading-relaxed text-muted">
+            {project.description}
+          </p>
+
+          <div className="mt-6">
+            {hasDemo(project.slug) ? (
+              <ProjectDemo slug={project.slug} />
+            ) : (
+              <div className="relative aspect-video w-full overflow-hidden border border-border bg-background">
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  fill
+                  sizes="(min-width: 768px) 70vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+            )}
+          </div>
+
+          {project.gallery && <ProjectGallery images={project.gallery} />}
+
+          <ul className="mt-6 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
+            {project.features.map((feature) => (
+              <li key={feature} className="flex gap-2 text-xs leading-relaxed text-muted">
+                <span aria-hidden="true" className="text-accent/60">
+                  ▸
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 text-[11px] leading-relaxed text-muted/80">
+            {project.tech.map((tech, techIndex) => (
+              <span key={tech}>
+                {techIndex > 0 && <span className="text-border-hover"> · </span>}
+                {tech}
+              </span>
+            ))}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-5">
+            {project.links.map((link) => (
+              <Control
+                key={link.href}
+                href={link.href}
+                external
+                icon={
+                  link.kind === "live" ? <ArrowUpRight size={13} /> : <GithubIcon size={13} />
+                }
+              >
+                {link.label.toLowerCase()}
+              </Control>
+            ))}
+            {project.comingSoon && (
+              <span className="px-1 text-xs text-muted">live link coming soon</span>
+            )}
+          </div>
         </div>
-      </div>
+      </Panel>
     </article>
   );
 }

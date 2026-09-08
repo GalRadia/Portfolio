@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { AboutSection } from "@/components/AboutSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -9,8 +8,7 @@ import { Footer } from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main className="flex-1">
+      <main className="relative z-10 flex-1 divide-y divide-border/70">
         <Hero />
         <AboutSection />
         <ProjectsSection />
