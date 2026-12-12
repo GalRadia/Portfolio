@@ -75,8 +75,8 @@ export const projects: Project[] = [
       { label: "Try it yourself", href: "https://cap2cook.com", kind: "live" },
     ],
     image: {
-      src: "/images/cap2cook/hero.png",
-      alt: "Cap2Cook app hero artwork",
+      src: "/images/cap2cook/cover.png",
+      alt: "Cap2Cook logo: a chef hat on a red tile, with the line: save recipes from any site, Instagram and Facebook",
     },
   },
   {
