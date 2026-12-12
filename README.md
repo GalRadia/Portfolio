@@ -8,13 +8,13 @@ I build the backend, and the product on top of it.<br>
 APIs, data models and services in C#/.NET, Java, Node.js and Python,<br>
 then the React web app and the Android client that use them.
 
-[**View the portfolio**](https://portfolio-nine-rouge-95.vercel.app) ·
+[**View the portfolio**](https://www.galradia.io) ·
 [LinkedIn](https://www.linkedin.com/in/gal-radia/) ·
 [Email](mailto:gal.radia14@gmail.com)
 
 <br>
 
-<a href="https://portfolio-nine-rouge-95.vercel.app"><img src="docs/readme/hero.png" alt="The portfolio's opening screen: I build the backend, and the product on top of it, with key figures for four projects" width="860"></a>
+<a href="https://www.galradia.io"><img src="docs/readme/hero.png" alt="The portfolio's opening screen: I build the backend, and the product on top of it, with key figures for four projects" width="860"></a>
 
 </div>
 
@@ -30,7 +30,7 @@ Four products I designed and built end to end. Each has a case study on the site
 
 <img src="public/images/cap2cook/icon.png" width="44" align="left" alt="">
 
-**[Cap2Cook](https://portfolio-nine-rouge-95.vercel.app/projects/cap2cook)**<br>
+**[Cap2Cook](https://www.galradia.io/projects/cap2cook)**<br>
 <sub>Web and Android app</sub>
 
 Paste a recipe link from any site, Instagram or Facebook and get a clean, cookable recipe. Extraction runs cheapest first: structured data, then the print page, then an LLM as the last resort.
@@ -44,7 +44,7 @@ Paste a recipe link from any site, Instagram or Facebook and get a clean, cookab
 
 <img src="public/images/receipto/icon.png" width="44" align="left" alt="">
 
-**[Receipto](https://portfolio-nine-rouge-95.vercel.app/projects/receipto)**<br>
+**[Receipto](https://www.galradia.io/projects/receipto)**<br>
 <sub>Web and Android app</sub>
 
 Snap a receipt and see where your money goes. A FastAPI service on Cloud Run reads the photo with OCR and a schema-bound model, and nothing is saved until you confirm it.
@@ -60,7 +60,7 @@ Snap a receipt and see where your money goes. A FastAPI service on Cloud Run rea
 
 <img src="public/images/artificial-scheduler/icon.svg" width="44" align="left" alt="">
 
-**[Artificial Scheduler](https://portfolio-nine-rouge-95.vercel.app/projects/artificial-scheduler)**<br>
+**[Artificial Scheduler](https://www.galradia.io/projects/artificial-scheduler)**<br>
 <sub>Linux systems and ML</sub>
 
 A Linux daemon that predicts how long a new process will run and sets its priority before it competes for the CPU. eBPF watches every exec; XGBoost predicts the runtime.
@@ -74,7 +74,7 @@ A Linux daemon that predicts how long a new process will run and sets its priori
 
 <img src="public/images/job-hunt-focus/icon.png" width="44" align="left" alt="">
 
-**[Job-Hunt Focus](https://portfolio-nine-rouge-95.vercel.app/projects/job-hunt-focus)**<br>
+**[Job-Hunt Focus](https://www.galradia.io/projects/job-hunt-focus)**<br>
 <sub>Chrome extension</sub>
 
 Keeps a job search focused and organized: timed focus sessions that block distractions, and a tracker from Saved to Offer. No server, no account, no trackers.
@@ -105,7 +105,7 @@ B.Sc. Software Engineering, Afeka College of Engineering. Open to full-time soft
 <div align="center">
 <br>
 
-**[Get in touch](mailto:gal.radia14@gmail.com)** · [LinkedIn](https://www.linkedin.com/in/gal-radia/) · [Portfolio](https://portfolio-nine-rouge-95.vercel.app)
+**[Get in touch](mailto:gal.radia14@gmail.com)** · [LinkedIn](https://www.linkedin.com/in/gal-radia/) · [Portfolio](https://www.galradia.io)
 
 <sub>This repository is the source of the portfolio site, built with Next.js, React and Tailwind CSS.</sub>
 

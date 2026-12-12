@@ -47,8 +47,8 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
             description: post.summary,
             datePublished: post.date,
             keywords: post.tags.join(", "),
-            url: `https://galradia.com/blog/${slug}`,
-            author: { "@type": "Person", name: "Gal Radia", url: "https://galradia.com" },
+            url: `https://www.galradia.io/blog/${slug}`,
+            author: { "@type": "Person", name: "Gal Radia", url: "https://www.galradia.io" },
           }}
         />
         <nav aria-label="Breadcrumb" className="text-sm text-muted">

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getCaseStudySlugs, getPosts } from "@/lib/posts";
 
-const SITE = "https://galradia.com";
+const SITE = "https://www.galradia.io";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = (await getPosts()).filter((post) => !post.draft);

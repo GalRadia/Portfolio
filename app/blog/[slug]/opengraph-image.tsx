@@ -15,6 +15,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const title = entry?.post.title ?? "Writing";
   const footer = entry
     ? `${formatDate(entry.post.date)}, ${entry.post.readMinutes} min read`
-    : "galradia.com";
+    : "galradia.io";
   return ogCard({ kicker: "Writing by Gal Radia", title, footer });
 }

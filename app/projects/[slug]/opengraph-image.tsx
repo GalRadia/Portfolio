@@ -15,7 +15,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const project = projects.find((entry) => entry.slug === slug);
   const footer = project
     ? project.metrics.map((metric) => `${metric.value} ${metric.label}`).slice(0, 2).join(", ")
-    : "galradia.com";
+    : "galradia.io";
   return ogCard({
     kicker: "Case study",
     title: project ? `${project.title}: ${project.tagline}` : "Case study",
