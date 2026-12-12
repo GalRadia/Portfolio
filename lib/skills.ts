@@ -6,7 +6,7 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
-    skills: ["C#", "Python", "TypeScript", "C / C++", "Java", "MIPS Assembly"],
+    skills: ["C#", "Java", "Python", "TypeScript", "C / C++", "MIPS Assembly"],
   },
   {
     label: "Backend & APIs",
@@ -70,7 +70,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: "Mobile",
-    skills: ["Capacitor", "Android", "Native camera & auth integration"],
+    skills: ["Android development (Java)", "Android SDK", "Capacitor", "Native camera & auth integration"],
   },
   {
     label: "Tools & Auth",

@@ -1,0 +1,62 @@
+<TLDR
+  problem="A job search runs across dozens of tabs, sites and inboxes, and every one of them is one click away from a distraction."
+  approach="One Chrome extension that blocks distractions during focus sessions and tracks every application, with no server and no broad permissions."
+  result="Live on the Chrome Web Store, released by CI from a version tag, with unit tests and an end-to-end suite that drives the real extension."
+/>
+
+## Problem
+
+Job hunting is long, repetitive, and easy to derail. The postings live on LinkedIn and company sites, the replies land in Gmail, the notes end up in a spreadsheet, and every tab is next to something more fun. I wanted one tool that keeps me on task **and** remembers where every application stands.
+
+## Constraints
+
+- **Trust.** An extension that can see every site is a big ask. It has to work with as few permissions as possible.
+- **No backend.** A personal tool shouldn't need an account or a server, and nothing about a job search should leave the machine.
+- **Manifest V3.** The background code runs in a service worker that can be stopped at any time, with no DOM.
+
+## Architecture
+
+<Pipeline slug="job-hunt-focus" />
+
+- **Focus sessions** run a Pomodoro timer with a countdown on the toolbar badge. During a session the extension installs one `declarativeNetRequest` rule: block a list you choose, or allow job sites only.
+- **The blocked page** shows the time left, the daily goal and your next to-dos, so a reflex visit turns into a nudge.
+- **The tracker** is a full-page table: Saved → Applied → Interview → Offer, Rejected or Closed. Jobs save in one click from the popup, the right-click menu or Alt+Shift+S, and the tab title is parsed into role and company.
+- **Background alarms** re-check watched postings (every 3 hours by default), fire interview reminders, and nudge a follow-up after a week of silence.
+- **All state** lives in `chrome.storage.local`. There are no content scripts, no server and no analytics.
+
+## Key decisions
+
+### Block, don't redirect
+
+Sending a blocked site to a custom page with a redirect rule would need host permission for every site. Instead, a single **block** rule stops the request and `webNavigation` opens the focus page. Nothing is web-accessible, so sites can't even detect the extension.
+
+### Ask for sites one at a time
+
+The extension asks for no host permissions at install. Features that need a site, like re-checking a posting, request access to that one site when you use them. Version 0.3.0 moved from "all sites" to per-site access, and upgrading users get an "Allow" banner instead of silent broad access.
+
+### Treat every page as hostile
+
+Posting checks fetch at most 30 postings per run, oldest first, without cookies. Reads are capped at 2 MB and private network addresses are refused. The service worker has no `DOMParser`, so HTML becomes text through a parser that runs in linear time. The first version used regexes that went quadratic on hostile pages and could stall the worker.
+
+### Gmail without OAuth
+
+Recruiter emails update statuses. The first design used the Gmail API with OAuth, which stalled behind Google's app verification and never shipped. The shipped version reads the Gmail page in a background tab with `chrome.scripting`. It reads at most 500 rows and never stores mail text, only the status signal, the company and the title. Gmail's date tooltip is localized, so message times are decoded from Gmail's own message id instead. That is what makes Hebrew Gmail work.
+
+### Skills without false matches
+
+Positions suggest to-dos from the role's skills ("Python Developer" suggests "Learn Python"). The matching avoids the classic traps: "Go" doesn't match "Google", and "Java" doesn't match "JavaScript". Tests cover each case.
+
+## Results
+
+- Live on the [Chrome Web Store](https://chromewebstore.google.com/detail/bjfgpakkikmnobjddimjhlaadmidboak), open source on [GitHub](https://github.com/GalRadia/job-hunt-focus) under MIT.
+- Unit tests with `node:test`, plus an end-to-end suite that loads the real extension into Chrome for Testing against a local fake internet.
+- Pushing a version tag runs the tests and publishes to the store. CI signs in with Workload Identity Federation, so no Google key is stored anywhere.
+
+{/* TODO(Gal): add install or active-user numbers from the Web Store dashboard once you have them. */}
+
+## What broke, and what I changed
+
+- **Every popup tab showed at once.** A CSS rule overrode the `hidden` attribute. One global `[hidden]` rule fixed it.
+- **The timer killed other features.** Starting a session cleared every alarm, including the one that re-checks postings. Now it clears only its own.
+- **A domain bug the e2e tests caught.** "bad domain.com" was trimmed to "bad" instead of being rejected.
+- **CI flakiness.** One end-to-end test read the blocking rule too early, and Chrome's sandbox needed a fix on newer Ubuntu runners.

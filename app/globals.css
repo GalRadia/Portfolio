@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #07070a;
-  --surface: #0e0e13;
-  --surface-hover: #15151c;
-  --foreground: #e9e9ec;
-  --muted: #8a8a95;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-hover: rgba(255, 255, 255, 0.2);
-  --grid-line: rgba(255, 255, 255, 0.028);
+  --background: #ffffff;
+  --surface: #f3f5f9;
+  --surface-hover: #e9edf4;
+  --foreground: #0f1e3d;
+  --copy: #41506b;
+  --muted: #5d6a82;
+  --border: #d8dee9;
+  --border-hover: #aeb8ca;
 
-  --accent: #4ade80;
-  --accent-dim: rgba(74, 222, 128, 0.5);
-  --accent-soft: rgba(74, 222, 128, 0.09);
-  --accent-foreground: #04220f;
+  --accent: #1f4fd8;
+  --accent-soft: #eef2fd;
+  --accent-foreground: #ffffff;
+  --chart-1: #1f4fd8;
+  --chart-2: #9db3ee;
 
-  --warn: #e0b341;
-  --miss: #cf6b6b;
+  --success: #11704f;
+  --warn: #a86b00;
+  --miss: #b3402e;
 }
 
 @theme inline {
@@ -24,18 +26,22 @@
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-foreground: var(--foreground);
+  --color-copy: var(--copy);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-border-hover: var(--border-hover);
-  --color-grid-line: var(--grid-line);
   --color-accent: var(--accent);
-  --color-accent-dim: var(--accent-dim);
   --color-accent-soft: var(--accent-soft);
   --color-accent-foreground: var(--accent-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-success: var(--success);
   --color-warn: var(--warn);
   --color-miss: var(--miss);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--fd), Georgia, serif;
+  --font-body: var(--fb), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--fb), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
@@ -43,14 +49,11 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-feature-settings: "calt" 1;
+  -webkit-font-smoothing: antialiased;
 }
 
 section[id] {
-  scroll-margin-top: 3.25rem;
+  scroll-margin-top: 5rem;
 }
 
 ::selection {
@@ -58,42 +61,53 @@ section[id] {
   color: var(--accent-foreground);
 }
 
-/* Faint column grid behind everything, fading out down the page. */
-.grid-bg::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
-  background-size: 88px 100%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.glow-radial {
-  background: radial-gradient(
-    52% 42% at 18% 0%,
-    rgba(74, 222, 128, 0.1) 0%,
-    rgba(74, 222, 128, 0) 72%
-  );
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hover) transparent;
 }
 
-@keyframes caret-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
+.visual-tint {
+  background: linear-gradient(180deg, #eef2fb, #e3e9f6);
 }
 
-.caret {
-  animation: caret-blink 1.06s step-end infinite;
+/* ---------- Report figures: charts read as numbered figures in a case study ---------- */
+.chart {
+  border: 0;
+  border-top: 2px solid var(--foreground);
+  background: none;
+  padding: 1rem 0 0;
+  border-radius: 0;
+}
+.chart > figcaption {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.case-body {
+  counter-reset: fig;
+}
+.case-body .chart {
+  counter-increment: fig;
+}
+.case-body .chart > figcaption::before {
+  content: "Figure " counter(fig) ". ";
+  font-weight: 600;
+}
+.tldr {
+  border-radius: 0;
+  background: none;
+  border-top: 2px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
+  padding-inline: 0;
 }
 
+/* ---------- Motion ---------- */
 @keyframes rule-draw {
   from {
     transform: scaleX(0);
@@ -103,15 +117,37 @@ section[id] {
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .rule-draw {
   transform-origin: left;
   animation: rule-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Thin, dark scrollbars so demo panes don't sprout chrome-colored bars. */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-hover) transparent;
+/* Where the browser supports scroll-driven animation, bars, rules and figures
+   animate as they enter the viewport instead of on page load. */
+@supports (animation-timeline: view()) {
+  .rule-draw,
+  .reveal-rule {
+    transform-origin: left;
+    animation: rule-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 25%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -121,11 +157,140 @@ section[id] {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.001ms !important;
   }
-  .caret {
+}
+
+/* ---------- System diagrams ---------- */
+.diagram .node-box {
+  fill: #fff;
+  stroke: var(--border-hover);
+  stroke-width: 1;
+}
+.diagram .node {
+  cursor: default;
+  outline: none;
+}
+.diagram .node:is(:hover, :focus-visible) .node-box {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.diagram .node-glow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.diagram .edge {
+  transition: opacity 0.2s;
+}
+.diagram .edge-line {
+  fill: none;
+  stroke: #b7c2d6;
+  stroke-width: 1.5;
+}
+.diagram .edge-fallback .edge-line {
+  stroke: #d9b36a;
+  stroke-dasharray: 5 5;
+}
+.diagram .edge-feedback .edge-line {
+  stroke: #aab3c3;
+  stroke-dasharray: 2 5;
+}
+.diagram .edge-label {
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+}
+.diagram .edge-fallback .edge-label {
+  fill: var(--warn);
+}
+.diagram svg:has(.node:is(:hover, :focus-visible)) .edge {
+  opacity: 0.18;
+}
+.diagram .packet-main {
+  fill: var(--accent);
+}
+.diagram .packet-fallback {
+  fill: #d48a00;
+}
+.diagram .packet-feedback {
+  fill: #6b7890;
+}
+@keyframes rail-pulse {
+  0%,
+  100% {
+    transform: scale(1);
     opacity: 1;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.55;
+  }
+}
+.rail-dot {
+  animation: rail-pulse 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram .packet {
+    display: none;
+  }
+}
+
+/* ---------- Usage loops (components/usage) ----------
+   Each element's resting style is its final state, so reduced motion,
+   which removes animations, shows the finished screen. */
+@keyframes usage-fade-up {
+  from { opacity: 0; transform: translateY(0.6em); }
+}
+@keyframes usage-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes usage-grow {
+  from { transform: scaleX(0); }
+}
+@keyframes usage-pop {
+  0% { opacity: 0; transform: scale(0.92); }
+  60% { opacity: 1; transform: scale(1.03); }
+}
+@keyframes usage-press {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.92); }
+}
+@keyframes usage-flash {
+  from { opacity: 0.95; }
+  to { opacity: 0; }
+}
+@keyframes usage-scan {
+  0% { top: 0; }
+  50% { top: calc(100% - 2px); }
+  100% { top: 0; }
+}
+@keyframes usage-type {
+  from { max-width: 0; }
+  to { max-width: 100%; }
+}
+@keyframes usage-timer {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 35; }
+}
+.usage-rise { animation: usage-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.usage-fill { width: 100%; animation: usage-fill 2.5s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.usage-grow { transform-origin: left; animation: usage-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.usage-pop { animation: usage-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.usage-press { animation: usage-press 0.35s ease-in-out 0.2s both; }
+.usage-flash { opacity: 0; pointer-events: none; animation: usage-flash 0.5s ease-out both; }
+.usage-scan { animation: usage-scan 1.8s ease-in-out infinite; }
+.usage-type { max-width: 100%; animation: usage-type 1.5s steps(32, end) 0.2s both; }
+.usage-timer { stroke-dashoffset: 35; animation: usage-timer 3s linear both; }
+/* Diagrams break out of the reading column on wide screens. */
+@media (min-width: 1024px) {
+  .case-body .diagram {
+    position: relative;
+    left: 50%;
+    width: min(66rem, calc(100vw - 3rem));
+    transform: translateX(-50%);
   }
 }

@@ -1,0 +1,67 @@
+export const metadata = {
+  title: "The LLM is the last resort: a three-tier recipe extractor",
+  date: "2026-12-15",
+  summary:
+    "How Cap2Cook reads a recipe from any link by trying free, exact data first and paying for a model only when nothing else works.",
+  tags: ["system-design", "llm", "dotnet"],
+  draft: true,
+};
+
+When I started Cap2Cook, the obvious design was one line: fetch the page, send it to an LLM, ask for a recipe. It works in a demo. In production it is the most expensive and least predictable way to solve the problem, and for most links it's unnecessary.
+
+The design I shipped treats the model as the **last** tier, not the first.
+
+## Most of the web already tells you the answer
+
+A large share of recipe sites embed a `Recipe` object in JSON-LD for search engines: ingredients, steps, yield, all of it. Parsing that is exact and costs nothing. If it's there, no model is involved.
+
+When it isn't, many sites offer a printer-friendly page with the ads, the life story and the comments stripped out. That's the second tier. If the print page comes back with under 200 characters of text, I treat it as a miss rather than trusting it.
+
+Only then does the page text go to the model, trimmed to a fixed budget.
+
+```text
+JSON-LD  ──miss──▶  print page  ──miss──▶  LLM
+ exact, free          cheap, usually clean   flexible, paid, slower
+```
+
+## Fall through, don't fail
+
+Every tier hands over to the next one instead of throwing. The rule in the code is short: **a partial recipe the user can edit beats an error.** The result always opens in an editor before it's saved, so a model that misses one ingredient costs the user five seconds. An error page costs them the recipe.
+
+## The same idea one layer down
+
+The fetch itself follows the same pattern. Plain HTTP goes first. Only a 403, 429 or 503 escalates to a headless Chromium instance, which is roughly two orders of magnitude more expensive per request. Most sites never see the browser.
+
+Social posts are the exception. An Instagram caption has no JSON-LD and no print page, so it goes straight to the model as plain text. Even there, detecting the source correctly matters. Matching on host suffix instead of substring avoids sending a login wall to the model and paying to have it summarize "please log in".
+
+## Picking the model was a benchmark, not a vibe
+
+I ran each candidate Gemini model three times on the same 1,100-character Hebrew post. The small Flash-Lite model returned the same 16 ingredients and 9 steps every run, in 5.5 to 8.5 seconds. A larger model took 44 to 46 seconds and gave **different** answers from run to run. For structured extraction at temperature 0, smaller was faster and more stable.
+
+## What I'd tell someone building the same thing
+
+- Look for structured data before you reach for a model. Someone may already have done the extraction for you.
+- Make every stage able to fall through. Errors are a product decision, not just an exception type.
+- Pin model versions and keep the choice in config. A retired model took down every AI extraction for me once. It should be a one-line change, not a deploy.
+
+The full write-up of the system is in the [Cap2Cook case study](/projects/cap2cook).
+
+{/*
+LINKEDIN VERSION (paste, then put the link in the first comment):
+
+Every "AI-powered" feature I build starts with the same question: does this need a model at all?
+
+Cap2Cook turns any recipe link into a structured recipe. The obvious design is "send the page to an LLM". What I shipped:
+
+1. JSON-LD on the page → exact and free
+2. Printer-friendly page → cheap and usually clean
+3. Only then, the LLM
+
+Plus: every tier falls through instead of failing, because a partial recipe you can edit beats an error screen.
+
+The model benchmark surprised me too: the small model was 5x faster AND gave identical results across runs. The big one didn't.
+
+Where do you draw the line between "use the model" and "parse it yourself"?
+
+#SoftwareEngineering #SystemDesign #LLM
+*/}

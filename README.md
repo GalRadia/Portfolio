@@ -1,65 +1,112 @@
-# galradia.com
+<div align="center">
 
-Personal portfolio. A single keyboard-driven page where each project runs a live
-simulation of itself instead of showing a screenshot.
+# Gal Radia
 
-## Stack
+**Software Engineer**
 
-Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4
-(CSS-first, theme in `app/globals.css`) · framer-motion · lucide-react
+I build the backend, and the product on top of it.<br>
+APIs, data models and services in C#/.NET, Java, Node.js and Python,<br>
+then the React web app and the Android client that use them.
 
-## Running it
+[**View the portfolio**](https://portfolio-nine-rouge-95.vercel.app) ·
+[LinkedIn](https://www.linkedin.com/in/gal-radia/) ·
+[Email](mailto:gal.radia14@gmail.com)
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build
-npm run lint
-```
+<br>
 
-## Layout
+<a href="https://portfolio-nine-rouge-95.vercel.app"><img src="docs/readme/hero.png" alt="The portfolio's opening screen: I build the backend, and the product on top of it, with key figures for four projects" width="860"></a>
 
-```
-app/            layout, page, globals.css, generated icons + OG image
-components/
-  shell/        status bar, command palette, shortcuts overlay, provider
-  hero/         the typeable mini-shell
-  demos/        the three project simulations + shared frame
-  ui/           section markers, panels, bracketed controls
-hooks/          scroll spy, dialog behaviour, reduced motion, mod key
-lib/            content, projects, skills, sections, demo data, scheduler sim
-```
+</div>
 
-All copy lives in `lib/content.ts`, `lib/projects.ts`, and `lib/skills.ts`.
-Nothing in `components/` hardcodes prose.
+<br>
 
-## Keyboard
+## Selected work
 
-| Key | Action |
+Four products I designed and built end to end. Each has a case study on the site with the architecture, the trade-offs and the measured results.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<img src="public/images/cap2cook/icon.png" width="44" align="left" alt="">
+
+**[Cap2Cook](https://portfolio-nine-rouge-95.vercel.app/projects/cap2cook)**<br>
+<sub>Web and Android app</sub>
+
+Paste a recipe link from any site, Instagram or Facebook and get a clean, cookable recipe. Extraction runs cheapest first: structured data, then the print page, then an LLM as the last resort.
+
+`ASP.NET Core` `PostgreSQL` `React` `Capacitor` `Gemini`
+
+**3 tiers** before paying for an LLM · [Try it](https://cap2cook.com)
+
+</td>
+<td width="50%" valign="top">
+
+<img src="public/images/receipto/icon.png" width="44" align="left" alt="">
+
+**[Receipto](https://portfolio-nine-rouge-95.vercel.app/projects/receipto)**<br>
+<sub>Web and Android app</sub>
+
+Snap a receipt and see where your money goes. A FastAPI service on Cloud Run reads the photo with OCR and a schema-bound model, and nothing is saved until you confirm it.
+
+`FastAPI` `Cloud Run` `Firebase` `React` `Gemini`
+
+**~4s** per receipt · [Try it](https://receipto-app.com)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<img src="public/images/artificial-scheduler/icon.svg" width="44" align="left" alt="">
+
+**[Artificial Scheduler](https://portfolio-nine-rouge-95.vercel.app/projects/artificial-scheduler)**<br>
+<sub>Linux systems and ML</sub>
+
+A Linux daemon that predicts how long a new process will run and sets its priority before it competes for the CPU. eBPF watches every exec; XGBoost predicts the runtime.
+
+`Python` `C` `eBPF` `XGBoost` `SQLite`
+
+**82.7%** of predictions within ±15% · [GitHub](https://github.com/galradia/Artificial_Scheduler)
+
+</td>
+<td width="50%" valign="top">
+
+<img src="public/images/job-hunt-focus/icon.png" width="44" align="left" alt="">
+
+**[Job-Hunt Focus](https://portfolio-nine-rouge-95.vercel.app/projects/job-hunt-focus)**<br>
+<sub>Chrome extension</sub>
+
+Keeps a job search focused and organized: timed focus sessions that block distractions, and a tracker from Saved to Offer. No server, no account, no trackers.
+
+`TypeScript` `Manifest V3` `chrome.storage` `Puppeteer`
+
+**Live** on the Chrome Web Store · [Install](https://chromewebstore.google.com/detail/bjfgpakkikmnobjddimjhlaadmidboak)
+
+</td>
+</tr>
+</table>
+
+## What I work with
+
+| | |
 | --- | --- |
-| `⌘K` / `ctrl K` / `/` | command palette |
-| `g` then `h` `a` `p` `s` `c` | jump to a section |
-| `j` / `k` | next / previous section |
-| `?` | keybindings |
-| `esc` | close |
+| **Backend & APIs** | ASP.NET Core, FastAPI, Node.js / Express, NestJS, REST, Entity Framework Core, Clean Architecture |
+| **Languages** | C#, Java, Python, TypeScript, C / C++ |
+| **Data** | PostgreSQL, MySQL, MongoDB, Firestore |
+| **Frontend & mobile** | React, Next.js, Tailwind CSS, Android (Java), Capacitor |
+| **AI** | Gemini, Cloud Vision, LLM pipeline and schema design |
+| **Cloud** | Docker, Google Cloud Run, Firebase, Supabase, Vercel |
 
-The hero shell takes `help`, `whoami`, `ls`, `ls projects`, `cat about.md`,
-`cat skills.json`, `open <project>`, `cd <section>`, `contact`, and `clear`.
+## About
 
-## Demos
+B.Sc. Software Engineering, Afeka College of Engineering. Open to full-time software engineering roles in Israel or remote.
 
-`components/demos/` holds three simulations. They are deterministic, replay from
-canned data in `lib/demo-data.ts`, and **make no network calls** — there are no
-API keys anywhere in this repo.
+<div align="center">
+<br>
 
-- **cap2cook** — replays the layered parse (`json-ld` → printer view → LLM) and
-  materialises the structured recipe, including the per-path token cost.
-- **receipto** — sweeps OCR down a receipt and builds the typed record, ending on
-  the category split. Nothing "saves" until you confirm, mirroring the real app.
-- **artificial-scheduler** — a CFS simulation (`lib/scheduler-sim.ts`) running the
-  same workload twice: every process at nice 0, versus nice values derived from a
-  predicted burst time. Averages compare only jobs both lanes have retired, so the
-  delta is honest at every tick.
+**[Get in touch](mailto:gal.radia14@gmail.com)** · [LinkedIn](https://www.linkedin.com/in/gal-radia/) · [Portfolio](https://portfolio-nine-rouge-95.vercel.app)
 
-Everything respects `prefers-reduced-motion`: demos render their end state and
-the shell stops animating.
+<sub>This repository is the source of the portfolio site, built with Next.js, React and Tailwind CSS.</sub>
+
+</div>

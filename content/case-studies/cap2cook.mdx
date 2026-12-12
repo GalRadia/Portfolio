@@ -1,0 +1,76 @@
+<TLDR
+  problem="Recipes hide in blog posts, Instagram captions and Facebook comments, never in a format you can cook from."
+  approach="A fall-through pipeline: structured page data first, then the print page, and an LLM only when both miss. Every result opens in an editor before it saves."
+  result="One codebase ships the website and the Android app, and the pinned model returned identical recipes in 3 of 3 runs."
+/>
+
+## Problem
+
+Recipes live everywhere except in a format you can cook from. A recipe site buries the ingredients under ten paragraphs. An Instagram post hides them in a caption. A Facebook group post sometimes puts them in the first comment. Cap2Cook takes any of those links and returns a structured recipe: title, ingredients with units, steps, and tags. It is Hebrew-first, and the same build ships as a website and a native Android app.
+
+## Constraints
+
+- **Cost per scrape.** LLM calls and headless browsers are the expensive parts, so the pipeline has to avoid them whenever cheaper data exists.
+- **Hostile inputs.** Users paste arbitrary URLs into a server that fetches them. That is an SSRF vector by definition.
+- **Bot walls.** Many recipe sites answer a plain HTTP client with 403 or 429.
+- **Hebrew and mixed-language text.** The model has to keep Hebrew units and wording intact rather than "helpfully" translating them.
+
+## Architecture
+
+<Pipeline slug="cap2cook" />
+
+1. **URL guard.** Only ports 80 and 443 are allowed. Private ranges and the cloud metadata range are blocked. Redirects are followed by hand, at most five, and every hop is checked again.
+2. **Source detection by host suffix**, not substring, across Instagram, Facebook and their short domains. A miss is expensive: the URL falls to the website path and the model gets asked to read a login wall.
+3. **Social posts** go straight to the LLM as plain text, because there is no markup to mine.
+4. **Websites** are fetched with plain HTTP first. A 403, 429 or 503 triggers a retry through headless Chromium (PuppeteerSharp), which is roughly two orders of magnitude more expensive.
+5. **Extraction falls through three tiers:** JSON-LD first (exact and free), then the printer-friendly page, then the LLM. Each tier hands over to the next instead of failing.
+6. **Review before save.** The result opens as an editable preview. Tags are checked against a closed list, so the model can't invent categories.
+
+## Key decisions
+
+### A partial recipe beats an error
+
+Every stage falls through rather than throwing. If JSON-LD is missing, try the print page. If the print page is thin (under 200 characters of text counts as a miss), ask the model. The user can fix a partial recipe in the editor. They can't do anything with an error screen.
+
+### The model is swappable
+
+Extraction sits behind one `IAiRecipeExtractor` interface with two implementations: Google Gemini (the default) and a self-hosted Ollama model. Both share the same prompt builder and JSON parser, so switching providers is one config value. The prompt is the real product. The provider is a detail.
+
+### Pin the model and benchmark it
+
+I benchmarked candidate Gemini models on the same Hebrew post, three runs each. The pinned Flash-Lite model returned the same 16 ingredients and 9 steps every run in 5.5 to 8.5 seconds. A larger "flash" model took 44 to 46 seconds and gave different results from run to run. Bigger was slower and less stable for this task. The model runs at temperature 0 with a JSON response type.
+
+<BarChart
+  title="Seconds per extraction, same Hebrew post, 3 runs each"
+  unit="s"
+  max={46}
+  bars={[
+    { label: "3.1 Flash-Lite", value: 4.3 },
+    { label: "3.5 Flash-Lite", min: 5.5, max: 8.5 },
+    { label: "3.6 Flash", min: 44, max: 46 },
+  ]}
+  note="Ranges show the fastest and slowest of the three runs. The 3.5 Flash-Lite model is the one pinned in production: it returned the same 16 ingredients and 9 steps every run."
+/>
+
+### Hebrew-aware prompting
+
+When a page is mostly Hebrew, the prompt only includes Hebrew examples. Mixing English examples into a Hebrew prompt made a smaller model translate ingredients ("plain flour") and drop most of the recipe.
+
+### Metering without races
+
+Scrapes are limited per user per hour with a single atomic Postgres upsert (`ON CONFLICT ... RETURNING`), so two parallel requests can't both slip under the limit.
+
+## Results
+
+- Web and Android from one React codebase via Capacitor, with web fallbacks for each native plugin.
+- The headless browser idles at about 230 MB and peaks around 306 MB, so the service fits in a 512 MB container.
+- Live at [cap2cook.com](https://cap2cook.com).
+
+{/* TODO(Gal): add real usage numbers if you have them: recipes saved, share of scrapes resolved by JSON-LD vs print page vs LLM, Play Store installs. */}
+
+## What broke, and what I changed
+
+- **A model retirement took down every AI extraction.** The pinned Gemini model was retired and started returning 404. 404 now gets its own error message, and model choice lives in config.
+- **A test that passed for the wrong reason.** An old Instagram comment scraper passed its test only because the fixture matched its selector. Logged-out comments turned out to be impossible to read, so I deleted it rather than keep a green test that proved nothing.
+- **Docker surprises.** The distro Chromium package was a stub with no binary, so the image pins Chrome for Testing. The default 64 MB `/dev/shm` caused flaky scrapes until I disabled it.
+- **Rewrites.** The project moved from Expo and NestJS to Capacitor and ASP.NET Core. Password auth was removed because without email verification it was an account-takeover risk.

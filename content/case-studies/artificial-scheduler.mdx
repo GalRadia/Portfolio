@@ -1,0 +1,66 @@
+<TLDR
+  problem="Linux learns what a process is only by watching it run."
+  approach="Watch every exec with eBPF, fingerprint the binary, predict its runtime with XGBoost, and set its priority before it competes for CPU."
+  result="82.7% of predictions landed within ±15% of the real runtime, and average turnaround dropped by over 5%."
+/>
+
+## Problem
+
+The Linux scheduler treats a new process the same way whether it will finish in a second or grind for five minutes. It learns about a process only by watching it run. Artificial Scheduler asks a different question: can we **predict** how long a process will run, from what it looks like when it starts, and set its priority before it competes for CPU?
+
+Built with Ziv Shamli.
+
+## Architecture
+
+<Pipeline slug="artificial-scheduler" />
+
+1. **Observe.** BCC eBPF programs attach to the `sched:sched_process_exec` and `sched:sched_process_exit` tracepoints and stream PIDs and command names to user space through a perf buffer. eBPF keeps the overhead low enough to watch every exec.
+2. **Filter.** Processes without a terminal, plus shells, coreutils, compilers and similar helpers, are skipped. That keeps the daemon focused on real workloads.
+3. **Fingerprint.** For each process, collect memory, I/O counters and thread count from `psutil`, plus ELF section sizes from `readelf -S` and `size`.
+4. **Predict.** XGBoost predicts turnaround time from 23 raw features and 6 engineered ones (products, powers, and log and sine transforms of the data-section size).
+5. **Classify.** Mini-batch K-means (k = 5) groups the process using its I/O, ELF features and predicted turnaround time. Each cluster maps to a nice range, from -19..-16 for the heaviest compute class to -1..1 for I/O-bound work.
+6. **Act and rebalance.** The process gets a nice value inside its class range. Every 15 seconds the daemon re-sorts each class by elapsed time against predicted time and reassigns nice values within the range.
+7. **Log.** Every prediction and outcome goes to SQLite for retraining.
+
+## Key decisions
+
+### Predict, then classify
+
+Predicted turnaround time is itself a feature for the clustering step. The classifier sees "how long will this take" next to "what does this binary look like", which made the I/O-bound and compute-bound groups separate cleanly. A silhouette search over k = 3 to 7 picked k = 5 with a score of 0.908.
+
+### Cap the top class
+
+At most three processes hold the highest-priority class at once. A fourth is demoted one class down, so one burst of heavy jobs can't starve the rest of the system.
+
+### Pick the model by the metric that matters
+
+We compared XGBoost, Random Forest and a stacking ensemble, scored by the share of predictions within ±15% of the actual turnaround time:
+
+<BarChart
+  title="Share of runtime predictions within ±15% of the real value"
+  unit="%"
+  max={100}
+  reference={{ value: 85, label: "85% target" }}
+  bars={[
+    { label: "XGBoost", value: 82.7 },
+    { label: "Stacking ensemble", value: 79.2 },
+    { label: "Random Forest", value: 75.9 },
+  ]}
+  note="Test-set mean squared error: XGBoost 790, Random Forest 835, stacking 899. Trained on 4,187 runs after filtering."
+/>
+
+XGBoost won on both. Grid search settled on 100 trees, depth 5, learning rate 0.1. We had set an 85% target and didn't reach it. 82.7% was enough to make priority decisions useful, but it is the honest number.
+
+## Results
+
+- Average turnaround time dropped by **over 5%** against the stock scheduler with no ML, on our benchmark workloads (sorts, matrix operations, I/O).
+- Trained on 5,149 recorded runs, 4,187 after filtering to the 90 to 300 second range.
+- Source on [GitHub](https://github.com/galradia/Artificial_Scheduler).
+
+{/* TODO(Gal): describe how the 5% was measured (how many runs, which mix, which kernel/VM). The repo only has the dashboard screenshot. */}
+
+## What I'd do differently
+
+- **Fit the scaler on training data only.** The notebooks refit it on the test set, which leaks information and flatters the accuracy numbers.
+- **Make the benchmark reproducible.** The 5% result lives in a dashboard screenshot. Next time it would be a script with a fixed workload mix that anyone can rerun.
+- **Turn on online retraining.** Incremental retraining is implemented (extra boosting rounds for XGBoost, `partial_fit` for K-means) but disabled. Closing that loop is the point of logging every decision.

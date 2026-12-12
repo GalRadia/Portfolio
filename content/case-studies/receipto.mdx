@@ -1,0 +1,75 @@
+<TLDR
+  problem="Paper receipts hold the most precise record of spending, and nobody types them in."
+  approach="OCR as a hint, Gemini with a strict JSON schema, and a review step: the model drafts, the user confirms, nothing auto-saves."
+  result="About 4 seconds and about $1.89 per 1,000 receipts, down from 2 minutes per receipt in the self-hosted first version."
+/>
+
+## Problem
+
+Paper receipts hold the most precise record of where money goes, down to the line item, and almost nobody types them in. Receipto turns a photo of a receipt into an editable record: shop, date, items, discounts, and total. Then it charts spending by category, month, shop, and day of week. It is tuned for Israeli receipts, which mix Hebrew and left-to-right text on the same line.
+
+## Constraints
+
+- **Fast enough to feel like a camera feature**, not an upload job.
+- **Cheap enough to give away.** Accounts are free, so every scan is a cost with no revenue behind it.
+- **Wrong numbers are worse than no numbers.** A finance app that silently saves a wrong total loses the user's trust for good.
+
+## Architecture
+
+<Pipeline slug="receipto" />
+
+1. **Normalize the photo.** Downscale to 1600 px, re-encode as JPEG, and reject oversized images from the header before decoding them.
+2. **OCR as a hint.** Google Cloud Vision reads the text. That text goes to the model as a hint the prompt calls "frequently wrong; trust the image". If Vision fails, the scan continues without it.
+3. **Structured extraction.** Gemini Flash-Lite gets the image plus the hint and a JSON schema generated from Pydantic models, so the output is constrained to the expected shape. On invalid JSON there is one retry with a stricter instruction.
+4. **Location** comes from the photo's EXIF GPS data, read before re-encoding strips it, or from geocoding the printed store address. The model is never asked where the shop is.
+5. **Review step.** The result opens in a pre-filled form. Nothing saves until the user confirms.
+
+## Key decisions
+
+### Never auto-save what the model read
+
+A model can return plausible-looking wrong fields even when it reports high confidence. So every read lands in an editable form with the model's `warnings` shown, and the user saves it. This is the most important product decision in the app.
+
+### Copy printed numbers, never compute them
+
+The prompt tells the model to copy each printed line total instead of multiplying quantity by price. Produce sold by weight prints grams, so "quantity × price" turns a 450 g tomato into a 450-unit purchase. The grand total is copied as printed too. If it doesn't match the sum of the items, the model adds a warning instead of "fixing" it.
+
+### Hebrew receipts need spatial reading
+
+Hebrew and LTR text share lines, so the prompt asks the model to read by position on the page. It also tells it to keep the payment and installments section out of the item list. On a real Hebrew receipt, adding the OCR hint fixed dropped items and stopped the model from reading the payment section as purchases.
+
+### Quotas that fail safely
+
+- **Per user:** 10 free scans per UTC day, stored in Firestore. It used to be 20 per month, which could be spent in one afternoon.
+- **Global:** a daily cap of 300 scans. Past it the API returns `429 service_busy`.
+- **Burst:** an in-memory limit of 3 requests per minute. It is strict on purpose, because the Firestore quota fails open if Firestore errors.
+- **Refunds** happen only if the paid model call never succeeded, so a crafted image can't buy unlimited free calls.
+
+## Results
+
+- About **4 seconds** per receipt and about **$1.89 per 1,000 receipts** for Gemini plus Vision combined, measured on a calibration receipt.
+- The first version ran self-hosted (Qwen2.5-VL on Ollama plus Surya OCR) and took 90 seconds to 2 minutes per receipt. Moving to a hosted model was a 20× to 30× speedup.
+
+<BarChart
+  title="Seconds to read one receipt"
+  unit="s"
+  max={120}
+  bars={[
+    { label: "Self-hosted v1", min: 90, max: 120 },
+    { label: "Hosted now", value: 4 },
+  ]}
+  note="Self-hosted: Qwen2.5-VL on Ollama plus Surya OCR. Hosted: Cloud Vision plus Gemini Flash-Lite, measured on a calibration receipt."
+/>
+- Bilingual Hebrew and English with correct RTL, CSV export, and full account deletion.
+- Live at [receipto-app.com](https://receipto-app.com).
+
+{/* TODO(Gal): run eval_extraction.py on your labeled set and add the per-field accuracy here (store, date, total, items), with and without the OCR hint. That is the strongest number this case study could have. */}
+
+## Hardening along the way
+
+- The Gemini key moved from the URL query string into a header.
+- Cloud Run moved off the default service account (project editor) to a least-privilege one.
+- CORS defaulted to `*` in production. Now only known origins are allowed.
+- Concurrency per instance dropped from 80 to 8, because several decoded photos at once could exhaust memory.
+- The quota logic has tests against the Firestore emulator, so they never make paid calls.
+- A model retirement for new API keys showed up only after a key rotation. Model choice is now config, and each candidate gets compared on a calibration receipt before switching.

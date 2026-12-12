@@ -1,0 +1,68 @@
+export const metadata = {
+  title: "Never auto-save what the model read",
+  date: "2026-12-22",
+  summary:
+    "Designing Receipto's receipt scanner around one rule: the AI drafts, the user confirms. Plus the prompt rules that keep the numbers honest.",
+  tags: ["ai-ux", "llm", "product-design"],
+  draft: true,
+};
+
+Receipto turns a photo of a receipt into structured data in about four seconds. The most important line in that pipeline isn't a prompt or a model setting. It's a product rule: **nothing the model reads is saved until a person confirms it.**
+
+## Confidence is not correctness
+
+The model returns a `confidence` value and a list of `warnings` with every receipt. Early on it was tempting to auto-save anything above some confidence threshold. The problem is that a vision model can produce a plausible-looking **wrong** field at high reported confidence. In a finance app, a silently wrong total is worse than no total. It teaches the user that the charts lie.
+
+So every scan opens in a pre-filled, editable form with the warnings shown. The model does 95% of the typing. The user does the 5% of judgment.
+
+## Make the model copy, not compute
+
+The second lesson was about arithmetic. Models are happy to "help" by computing a line total as quantity times unit price. On Israeli receipts, produce sold by weight prints the weight in grams. Multiply that and a 450 g bag of tomatoes becomes a 450-unit purchase.
+
+The prompt rules that fixed it:
+
+- Copy the **printed** line total. Never compute it.
+- Copy the **printed** grand total too. If it doesn't match the sum of the items, add a warning instead of "correcting" it.
+- Keep per-line discounts separate from a receipt-wide discount, and only fill the latter when a percentage is actually printed.
+- Never read the payment and installments section as items.
+
+Each rule exists because the model got it wrong on a real receipt.
+
+## OCR as a hint, not the truth
+
+Before the model sees the image, Google Cloud Vision runs OCR on it. That text goes in as a hint, and the prompt says it is "frequently wrong; trust the image". On a real Hebrew receipt the hint fixed dropped items and stopped the model from reading the payment section as purchases. If Vision fails, the scan continues without it. The hint can help but never block.
+
+## The cost side
+
+The first version ran fully self-hosted: an open vision model on Ollama plus a separate OCR engine. It took 90 seconds to two minutes per receipt. The hosted pipeline takes about 4 seconds, at roughly $1.89 per thousand receipts for Vision and Gemini combined. Accounts are free, so the scanner also runs under a per-user daily quota, a global daily cap and a burst limit.
+
+## The general pattern
+
+If your AI feature writes data a user will rely on, design the **review step** first and the prompt second:
+
+1. The model drafts.
+2. The UI shows what it's unsure about.
+3. The human confirms.
+4. Only confirmed data is stored.
+
+More on the architecture in the [Receipto case study](/projects/receipto).
+
+{/*
+LINKEDIN VERSION:
+
+The most important line in my receipt-scanning pipeline isn't a prompt. It's a product rule:
+
+Nothing the model reads is saved until a person confirms it.
+
+Why? A vision model can return a plausible, WRONG total at high reported confidence. In a finance app, one silent wrong number teaches users the charts lie.
+
+Two more rules that came from real failures:
+→ Copy the printed total, never compute it (produce priced by weight prints grams; 450g of tomatoes ≠ 450 tomatoes)
+→ OCR text is a hint, not the truth: "frequently wrong; trust the image"
+
+Result: ~4s per receipt, down from ~2 minutes self-hosted.
+
+How do you handle review vs. automation in your AI features?
+
+#AI #ProductDesign #SoftwareEngineering
+*/}
