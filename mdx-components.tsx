@@ -3,9 +3,13 @@ import type { ComponentPropsWithoutRef } from "react";
 import { BarChart } from "@/components/visuals/BarChart";
 import { SystemDiagram } from "@/components/visuals/SystemDiagram";
 import { TLDR } from "@/components/visuals/TLDR";
+import { LongSilence, MovingDeadline, TimeShift } from "@/components/usage/AcceleratorVisuals";
 
 const components: MDXComponents = {
   BarChart,
+  LongSilence,
+  MovingDeadline,
+  TimeShift,
   TLDR,
   /** A project's animated architecture, from lib/diagrams.ts. */
   Pipeline: ({ slug }: { slug: string }) => <SystemDiagram slug={slug} />,

@@ -71,7 +71,7 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
           <Body />
         </div>
 
-        <ArticleFooter backHref="/blog" backLabel="All posts" />
+        <ArticleFooter backHref="/blog" backLabel="All posts" topic={post.title} />
       </article>
     </main>
   );

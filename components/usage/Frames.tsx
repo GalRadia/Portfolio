@@ -32,6 +32,40 @@ export function Window({ title, children }: { title: string; children: ReactNode
   );
 }
 
+/** Numbered step buttons for a scripted loop: click one to jump the animation there. */
+export function StepNav({ captions, current, onPick }: { captions: readonly string[]; current: number; onPick: (index: number) => void }) {
+  return (
+    <nav aria-label="Animation steps" className="px-4 pt-4 sm:px-6 sm:pt-6">
+      <ol className="flex flex-wrap items-center gap-1.5">
+        {captions.map((caption, i) => {
+          const state = i === current ? "now" : i < current ? "done" : "next";
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                onClick={() => onPick(i)}
+                aria-label={`Step ${i + 1}: ${caption}`}
+                aria-current={state === "now" ? "step" : undefined}
+                title={caption}
+                className={`grid size-8 place-items-center rounded-full text-sm font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  state === "now"
+                    ? "bg-accent text-white"
+                    : state === "done"
+                      ? "bg-accent-soft text-accent hover:bg-accent/20"
+                      : "bg-white text-muted ring-1 ring-border hover:text-foreground hover:ring-border-hover"
+                }`}
+              >
+                {i + 1}
+              </button>
+            </li>
+          );
+        })}
+        <li className="ml-1 text-xs text-muted">Click a step to jump to it</li>
+      </ol>
+    </nav>
+  );
+}
+
 /** The visual's stage: a tinted panel, the loop, and a pause button. */
 export function Stage({
   loopRef,
@@ -40,6 +74,7 @@ export function Stage({
   onToggle,
   label,
   children,
+  controls,
   className = "",
 }: {
   loopRef: RefObject<HTMLDivElement | null>;
@@ -48,10 +83,13 @@ export function Stage({
   onToggle: () => void;
   label: string;
   children: ReactNode;
+  /** Interactive controls; they sit outside the role="img" picture so they stay reachable. */
+  controls?: ReactNode;
   className?: string;
 }) {
   return (
     <div ref={loopRef} className={`visual-tint relative overflow-hidden ${className}`}>
+      {controls}
       <div role="img" aria-label={label} className="h-full w-full">
         {children}
       </div>

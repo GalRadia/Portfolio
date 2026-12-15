@@ -1,12 +1,10 @@
-import { contact, hero } from "@/lib/content";
+import { contact, hero, scheduleHref } from "@/lib/content";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
 import { CalendarDays } from "lucide-react";
 
 /** Closing contact card for a case study: who to talk to about this project, and how. */
 export function ContactCard({ project }: { project: string }) {
-  const schedule =
-    contact.scheduleUrl ||
-    `mailto:${contact.email}?subject=${encodeURIComponent(`Call about ${project}`)}&body=${encodeURIComponent("Hi Gal, I'd like to schedule a call. Times that work for me:")}`;
+  const schedule = scheduleHref(project);
   const external = schedule.startsWith("http");
   return (
     <section aria-labelledby="contact-card" className="mx-auto max-w-6xl px-6 pb-20">

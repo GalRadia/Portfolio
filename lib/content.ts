@@ -28,3 +28,11 @@ export const contact = {
   /** A booking page (Calendly, Cal.com). Empty: "Schedule a call" opens an email asking for a time. */
   scheduleUrl: "",
 };
+
+/** Where "Schedule a call" goes: the booking page, or an email asking for a time. */
+export function scheduleHref(topic: string) {
+  return (
+    contact.scheduleUrl ||
+    `mailto:${contact.email}?subject=${encodeURIComponent(`Call about ${topic}`)}&body=${encodeURIComponent("Hi Gal, I'd like to schedule a call. Times that work for me:")}`
+  );
+}

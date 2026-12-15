@@ -1,0 +1,109 @@
+export const metadata = {
+  title: "Stop planning at human speed: AI is the great accelerator",
+  date: "2026-12-15",
+  summary:
+    "Problems that waited decades fell in weeks this year. Every plan built on the old pace is now wrong. Adapt on purpose, or be adapted by someone else's deadline.",
+  tags: ["ai", "future", "software-engineering"],
+  draft: false,
+};
+
+**The future arrived ahead of schedule.**
+
+Your roadmap, your company's security plan, your sense of what is "too big to try": all of them were estimated at human speed. This year, AI changed the speed.
+
+This isn't a forecast. It's 2026:
+
+- In September, OpenAI said 10,000 AI agents had [found a solution to the Navier–Stokes problem](https://phys.org/news/2026-11-ai-host-big-math-problems.html), one of the hardest open questions in mathematics, in 88 hours. A computer checked the proof in 17 more.
+- The same month, a code-breaking record that had stood for six and a half years fell in three weeks.
+- In December, the US government said AI models had solved ["some of the most complex and previously unsolved problems"](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) in mathematics.
+
+The people who understood this first didn't debate it. They rewrote their plans within days. That is the whole point of this post: **adapt now, on purpose, or be adapted later by someone else's deadline.**
+
+## The ten-year plan is dead
+
+**Science.** In 2024, half of the Nobel Prize in Chemistry [went to the creators of AlphaFold](https://www.nobelprize.org/prizes/chemistry/2024/press-release/), an AI that cracked a protein problem biologists had worked on for half a century. This year mathematics followed, and in October OpenAI published claimed answers to 372 open problems at once.
+
+**Software.** Asana expected to spend about five more years removing an old testing library. With AI agents, [it took two weeks](https://openai.com/index/asana/), with an engineer reviewing every change.
+
+**Security.** Cloudflare had planned to upgrade its encryption by 2029. In December it moved the date to 2027. [Its reason](https://blog.cloudflare.com/project-quantum-leap/): "AI-accelerated research has given us a second reason, and a reason to move faster."
+
+<MovingDeadline />
+
+Look at who moved. Not hype accounts. Cloudflare, a company whose entire job is to be careful. When the careful people speed up, the old pace is over.
+
+## RSA proved it
+
+RSA is one of the locks that protect the internet. Opening it without the key means splitting a huge number into the two primes that made it. That is possible, but it takes far too long. RSA is security made out of time.
+
+To test the lock, people break smaller versions of it. In February 2020, a team of six researchers [set the record](https://en.wikipedia.org/wiki/RSA_Factoring_Challenge). Then nothing happened for six and a half years.
+
+This September, Eric Lu, an engineer who factors numbers as a hobby, beat that record with a group of AI agents in ["about three weeks"](https://www.cognition.com/blog/factoring-rsa-260). Two more numbers fell within ten weeks.
+
+<LongSilence />
+
+Here is the part that matters most. The AI didn't invent new math. Lu reports "essentially no algorithmic advancements". The method was known for decades. What stood between us and the record was never genius. It was a mountain of work, and **AI eats work.**
+
+### So did AI crack RSA-2048?
+
+RSA-2048 is the size that protects most websites today. In late November, [posts on X](https://jasperbernaers.com/rsa-2048-ai-rumor-what-we-know/) claimed that a frontier AI lab had cracked it, and Elon Musk replied that he had "heard this from a few people". No lab, paper or proof was ever named. The public 2048-bit challenge number is [still unfactored](https://en.wikipedia.org/wiki/RSA_Factoring_Challenge), and anyone who had cracked it could prove it in a minute: publish two numbers, and the rest of us multiply them. So for now, the rumor is unsupported.
+
+But look at why so many people believed it. The step below, 1024 bits, is now mostly a question of money: Lu [estimates](https://www.cognition.com/blog/factoring-rsa-260) that a large AI lab could break it for around $30 million. RSA-2048 is still "roughly a billion times harder". That is a huge margin, but this year showed how fast a margin can shrink. The rumor was false. The fear behind it was reasonable.
+
+That's why the people who guard the internet have stopped trusting their calendar, and so should you.
+
+I did. I'm one developer with a few apps, and I checked them. All five addresses I tested already used the new encryption, because my hosting providers had switched it on. Then I got to the login. People sign in to my apps with Google, and those tokens are still signed with RSA. My plan for that was "someday". It isn't anymore.
+
+## The second clock: quantum computers
+
+AI isn't the only thing racing toward RSA. For thirty years, the expected threat was a quantum computer. In 1994, Peter Shor showed that a large enough one could [factor huge numbers quickly](https://en.wikipedia.org/wiki/Shor%27s_algorithm). Nobody has built one that large. But the estimate of "large enough" keeps falling:
+
+<BarChart
+  title="Estimated physical qubits needed to break RSA-2048, in millions"
+  unit="M"
+  bars={[
+    { label: "2019 estimate", value: 20 },
+    { label: "2025 estimate", value: 1 },
+    { label: "2026 estimate", value: 0.1 },
+  ]}
+  note="From papers in 2019, 2025 and 2026. The 2025 and 2026 figures are upper bounds (under 1 million, under 100,000). The papers assume different hardware, so compare the trend, not the exact ratios."
+/>
+
+These are designs on paper from [2019](https://arxiv.org/abs/1905.09749), [2025](https://arxiv.org/abs/2505.15917) and [2026](https://arxiv.org/abs/2602.11457), not machines. Still, the target shrank about 200 times in seven years through better ideas alone.
+
+And quantum computers don't have to exist yet to hurt us. Anyone can record encrypted traffic today and open it the day a big enough machine arrives. Your messages from this year could be read in ten.
+
+So now there are two clocks. AI shortens the work, quantum research shrinks the target, and both run faster every year. You don't get to choose which one arrives first, so prepare for both.
+
+Here is the good news, and it's the heart of this post: **the fix already exists, and AI is how we get there in time.** Post-quantum encryption is built to resist quantum computers, and Cloudflare says [73% of human connections](https://blog.cloudflare.com/project-quantum-leap/) to its network already use it. What's left is migration: finding every place that still uses RSA and replacing it, in millions of codebases. That is exactly the kind of boring, checkable mountain of work that took Asana two weeks instead of five years.
+
+The same acceleration that makes the threat scary is the only thing fast enough to beat it.
+
+## The new rules
+
+Every story above has one thing in common: checking the answer was cheap. A computer checked the proof. RSA checks itself, you just multiply. Asana had tests that pass or fail. AI flies wherever checking is cheap, and that moves where our time goes:
+
+<TimeShift />
+
+So these are the rules I work by now:
+
+**Re-estimate everything.** Any estimate made before 2025 has expired. Pick one thing you shelved as "too big" and start a piece of it this month.
+
+**Make checking your core skill.** Tests, reviews and clear definitions of "done" decide how much you can safely hand to AI. They used to be good manners. Now they are the engine.
+
+**Ship small.** An agent can write 5,000 lines before lunch. Nobody can review them before lunch.
+
+**Build to be replaced.** If a deadline can move by years, build systems that are easy to change: swappable encryption, swappable models, no single bet.
+
+**AI drafts, humans decide.** I built Receipto on this rule. AI reads your receipt, and nothing is saved until you confirm it.
+
+**Learn deep, delegate the rest.** Let AI carry what you don't need to master, and spend the saved time on what you do.
+
+## Choose your speed
+
+Treating AI as a toy and treating it as a threat are the same bet: that the old pace will come back. It won't.
+
+The great accelerator doesn't wait for permission, and it doesn't pick sides. It speeds up whoever uses it. The engineers, teams and companies that win the next phase won't be the smartest ones. They'll be the ones who stopped planning at human speed first.
+
+Open your roadmap. Find the line that says "someday". Make it this quarter.
+
+**Someday just got a lot closer. Act like it.**
